@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<!-- CO2 BTL-1: Remembering - DOCTYPE declaration, HTML document structure -->
+<html lang="en">
+
+<head>
+  <!-- CO2 BTL-1: Remembering - Meta tags, charset, viewport -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Currency Converter - A comprehensive web application" />
+  <title>CurrencyX | Smart Currency Converter</title>
+
+  <!-- CO2 BTL-2: Understanding - External resource linking (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CO2 BTL-1: Remembering Internet Fundamentals & Intro CSS
+       - CSS syntax: selectors, properties, values
+       - Basic styling: color, font-size, margin, padding
+    ============================================================ */
+
+    /* CO2 BTL-2: Understanding - CSS Variables (Custom Properties) */
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-card: #111118;
+      --bg-panel: #1a1a25;
+      --accent-gold: #f5c842;
+      --accent-cyan: #00e5ff;
+      --accent-magenta: #ff2d78;
+      --text-primary: #f0f0f5;
+      --text-muted: #6b6b82;
+      --text-label: #9999aa;
+      --border-subtle: #2a2a38;
+      --border-glow: rgba(245, 200, 66, 0.3);
+      --shadow-deep: 0 20px 60px rgba(0,0,0,0.6);
+      --shadow-glow: 0 0 30px rgba(245, 200, 66, 0.15);
+      --radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* CO2 BTL-2: Understanding - CSS Reset & Box Model */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* CO2 BTL-3: Applying - Body styling with background, font-family */
+    body {
+      font-family: 'Space Mono', monospace;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* CO2 BTL-3: Applying - CSS background techniques, gradients */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(245, 200, 66, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(0, 229, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 45, 120, 0.03) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* CO3 BTL-1: Remembering - CSS Layout concepts */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 60px;
+    }
+
+    /* ============================================================
+       CO3 BTL-1: Remembering HTML Semantic Tags
+       - <header>, <main>, <footer>, <section>, <article>
+    ============================================================ */
+
+    /* CO3 BTL-2: Understanding - CSS Flexbox layout */
+    header {
+      width: 100%;
+      max-width: 720px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      padding: 8px 20px;
+      margin-bottom: 28px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      animation: pulse 2s infinite;
+    }
+
+    /* CO2 BTL-3: Applying - CSS Animations & Keyframes */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* CO2 BTL-3: Applying - Typography styling with Google Fonts */
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px, 6vw, 60px);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--accent-gold) 0%, #fff 50%, var(--accent-cyan) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================================
+       CO3 BTL-2: Understanding - CSS Grid Layout
+       CO3 BTL-3: Applying - Complex CSS Layouts
+    ============================================================ */
+
+    main {
+      width: 100%;
+      max-width: 720px;
+      animation: slideUp 0.6s ease both;
+    }
+
+    /* CO3 BTL-3: Applying - CSS Grid for complex layout */
+    .converter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-deep), var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .converter-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    }
+
+    /* ============================================================
+       CO3 BTL-1: Remembering - HTML Forms Elements
+       CO3 BTL-2: Understanding - Form structure and attributes
+       CO3 BTL-3: Applying - Complete form with validation
+    ============================================================ */
+
+    /* Form section label */
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* CO3 BTL-1: Remembering - Input styling */
+    .input-group {
+      margin-bottom: 24px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    /* CO3 BTL-2: Understanding - CSS pseudo-elements & states */
+    input[type="number"] {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 18px 20px 18px 52px;
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+    }
+
+    /* CO3 BTL-3: Applying - CSS :focus state */
+    input[type="number"]:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.15);
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--accent-gold);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    /* CO3 BTL-2: Understanding - CSS Grid for two-column layout */
+    .currency-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    /* CO3 BTL-1: Remembering - <select> element styling */
+    .select-wrapper {
+      position: relative;
+    }
+
+    select {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 14px 44px 14px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      color: var(--text-primary);
+      appearance: none;
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    select:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 12px;
+    }
+
+    .currency-label {
+      font-size: 11px;
+      color: var(--text-label);
+      margin-bottom: 8px;
+      display: block;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Swap button */
+    .swap-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--accent-gold);
+      font-size: 18px;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .swap-btn:hover {
+      background: var(--accent-gold);
+      color: var(--bg-primary);
+      border-color: var(--accent-gold);
+      transform: rotate(180deg);
+    }
+
+    /* ============================================================
+       CO3 BTL-3: Applying - Comprehensive CSS Layout & Styling
+    ============================================================ */
+
+    /* CO4 BTL-1: Remembering - Button element for JS event binding */
+    .convert-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-gold), #e8a800);
+      border: none;
+      border-radius: var(--radius);
+      padding: 18px;
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--bg-primary);
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .convert-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .convert-btn:hover::before {
+      left: 100%;
+    }
+
+    .convert-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(245, 200, 66, 0.4);
+    }
+
+    .convert-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       CO4 BTL-1: Remembering - DOM Elements for JS manipulation
+       Result display section
+    ============================================================ */
+
+    /* Result panel - manipulated via DOM (CO4) */
+    .result-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display: none; /* CO4 BTL-2: shown via JS DOM manipulation */
+    }
+
+    .result-panel.visible {
+      display: block;
+      animation: slideUp 0.4s ease;
+    }
+
+    .result-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(245, 200, 66, 0.04), transparent);
+      pointer-events: none;
+    }
+
+    .result-from {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .result-to {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+
+    .result-rate {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Rate info ticker */
+    .rate-tag {
+      display: inline-block;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--accent-cyan);
+      margin-top: 10px;
+    }
+
+    /* ============================================================
+       CO4 BTL-2: Understanding - DOM Interactivity
+       History section - built dynamically with JS
+    ============================================================ */
+
+    .history-section {
+      margin-top: 28px;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .history-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .clear-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 1px;
+    }
+
+    .clear-btn:hover {
+      border-color: var(--accent-magenta);
+      color: var(--accent-magenta);
+    }
+
+    /* CO4 BTL-3: Applying - Dynamic DOM element styling */
+    #history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    #history-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    #history-list::-webkit-scrollbar-track {
+      background: var(--bg-panel);
+    }
+
+    #history-list::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 4px;
+    }
+
+    .history-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      transition: var(--transition);
+      animation: slideUp 0.3s ease;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent-gold);
+      background: rgba(245, 200, 66, 0.04);
+    }
+
+    .history-conversion {
+      color: var(--text-primary);
+    }
+
+    .history-result {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .history-time {
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    /* ============================================================
+       CO3 BTL-3: Applying - Rates Grid Layout
+    ============================================================ */
+
+    .rates-section {
+      margin-top: 28px;
+    }
+
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .rate-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      transition: var(--transition);
+      cursor: default;
+    }
+
+    .rate-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .rate-card-currency {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+
+    .rate-card-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .rate-card-flag {
+      font-size: 20px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* ============================================================
+       CO3 BTL-1: Remembering - Semantic Tags: <footer>
+    ============================================================ */
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.8;
+      letter-spacing: 1px;
+    }
+
+    footer .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    footer .tag {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* Loading spinner (DOM-created) */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(10,10,15,0.3);
+      border-top-color: var(--bg-primary);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    /* Error state */
+    .error-msg {
+      color: var(--accent-magenta);
+      font-size: 13px;
+      text-align: center;
+      padding: 12px;
+      background: rgba(255, 45, 120, 0.08);
+      border: 1px solid rgba(255, 45, 120, 0.2);
+      border-radius: 10px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* CO3 BTL-2: Understanding - CSS Media Queries (Responsive Design) */
+    @media (max-width: 600px) {
+      .converter-card {
+        padding: 24px 20px;
+      }
+
+      .currency-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .swap-btn {
+        margin: 0 auto;
+        transform: rotate(90deg);
+      }
+
+      .swap-btn:hover {
+        transform: rotate(270deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CO3 BTL-1: Remembering - Semantic HTML structure -->
+  <div class="wrapper">
+
+    <!-- CO3 BTL-1: Remembering - <header> semantic tag -->
+    <header>
+      <div class="logo-badge">
+        <span class="logo-dot"></span>
+        Live Rates · Smart Converter
+      </div>
+      <!-- CO2 BTL-1: Remembering - Heading tags h1 -->
+      <h1>CurrencyX</h1>
+      <p class="subtitle">Internet Fundamentals · HTML · CSS · JavaScript · DOM</p>
+    </header>
+
+    <!-- CO3 BTL-1: Remembering - <main> semantic tag -->
+    <main>
+      <div class="converter-card">
+
+        <!-- CO3 BTL-1: Remembering - HTML Forms -->
+        <!-- CO3 BTL-2: Understanding - Form attributes: id, name, type, placeholder -->
+        <!-- CO3 BTL-3: Applying - Complete interactive form -->
+        <form id="converter-form" onsubmit="return false;">
+
+          <div class="input-group">
+            <span class="section-label">Amount to Convert</span>
+            <div class="input-wrapper">
+              <span class="input-prefix" id="from-prefix">$</span>
+              <!-- CO3 BTL-1: input type="number" element -->
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="1.00"
+                value="1"
+                min="0"
+                step="any"
+                aria-label="Amount to convert"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- CO3 BTL-2: Understanding - CSS Grid applied layout -->
+          <div class="currency-grid">
+            <div>
+              <span class="currency-label">From</span>
+              <div class="select-wrapper">
+                <!-- CO3 BTL-1: Remembering - <select> and <option> elements -->
+                <select id="from-currency" name="from-currency" aria-label="From currency">
+                  <!-- CO4 BTL-3: Options populated by JS DOM -->
+                </select>
+                <span class="select-arrow">▾</span>
+              </div>
+            </div>
+
+            <!-- CO4 BTL-3: Applying - Button with DOM event listener -->
+            <button type="button" class="swap-btn" id="swap-btn" title="Swap currencies" aria-label="Swap currencies">
+              ⇄
+            </button>
+
+            <div>
+              <span class="currency-label">To</span>
+              <div class="select-wrapper">
+                <select id="to-currency" name="to-currency" aria-label="To currency">
+                  <!-- CO4 BTL-3: Options populated by JS DOM -->
+                </select>
+                <span class="select-arrow">▾</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CO4 BTL-1: Remembering - Button element triggers JS -->
+          <button type="submit" class="convert-btn" id="convert-btn">
+            Convert Now
+          </button>
+
+        </form>
+
+        <!-- CO4 BTL-2: Understanding - DOM element shown/hidden by JS -->
+        <div id="result-panel" class="result-panel" role="region" aria-live="polite">
+          <p class="result-from" id="result-from-text">—</p>
+          <p class="result-to" id="result-value">—</p>
+          <p class="result-rate" id="result-rate-text">Exchange Rate</p>
+          <span class="rate-tag" id="rate-tag">1 USD = 1.00 USD</span>
+        </div>
+
+        <p class="error-msg" id="error-msg">⚠ Please enter a valid amount greater than 0.</p>
+
+        <!-- CO3 BTL-1: Remembering - <section> semantic tag -->
+        <section class="rates-section" aria-labelledby="rates-heading">
+          <span class="section-label" id="rates-heading">Live Reference Rates (Base: USD)</span>
+          <!-- CO4 BTL-3: Applying - Grid built dynamically via DOM -->
+          <div class="rates-grid" id="rates-grid"></div>
+        </section>
+
+        <!-- CO3 BTL-2: Understanding - Another <section> semantic usage -->
+        <section class="history-section" aria-labelledby="history-heading">
+          <div class="history-header">
+            <span class="history-title" id="history-heading">Conversion History</span>
+            <button class="clear-btn" id="clear-btn" type="button">Clear All</button>
+          </div>
+          <!-- CO4 BTL-2: Understanding - <ul> populated via DOM -->
+          <ul id="history-list" aria-label="Conversion history"></ul>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- CO3 BTL-1: Remembering - <footer> semantic tag -->
+    <footer>
+      <p>CurrencyX · Educational Project</p>
+      <p>Demonstrating HTML · CSS · JavaScript · DOM Manipulation</p>
+      <div class="tags">
+        <span class="tag">CO2 BTL-1/2/3 · Internet & HTML Fundamentals</span>
+        <span class="tag">CO3 BTL-1/2/3 · Forms, Semantic Tags & CSS</span>
+        <span class="tag">CO4 BTL-1/2/3 · JS Essentials</span>
+        <span class="tag">CO4 BTL-1/2/3 · JS Interactivity & DOM</span>
+      </div>
+    </footer>
+
+  </div><!-- end .wrapper -->
+
+  <!--
+    ============================================================
+    CO4 BTL-1: Remembering JavaScript Programming Essentials
+    - Variables (let, const), data types, operators
+    - Functions, conditionals, loops, arrays, objects
+
+    CO4 BTL-2: Understanding JavaScript Programming Essentials
+    - How functions work, scope, return values
+    - Event handling concepts
+
+    CO4 BTL-3: Applying JavaScript Programming Essentials
+    - Writing working JS functions for currency logic
+
+    CO4 BTL-1: Remembering JavaScript Interactivity & DOM
+    - document.getElementById, innerHTML, classList, addEventListener
+
+    CO4 BTL-2: Understanding JavaScript Interactivity & DOM
+    - How DOM events connect to JS functions
+    - How DOM manipulation updates the page
+
+    CO4 BTL-3: Applying JavaScript Interactivity & DOM
+    - Full interactive app: events, DOM updates, dynamic content
+    ============================================================
+  -->
+  <script>
+    // ==========================================================
+    // CO4 BTL-1: Remembering - JavaScript Variables & Data Types
+    // ==========================================================
+
+    // const: block-scoped constant (ES6)
+    const CURRENCIES = [
+      { code: 'USD', name: 'US Dollar',        flag: '🇺🇸', symbol: '$'  },
+      { code: 'EUR', name: 'Euro',              flag: '🇪🇺', symbol: '€'  },
+      { code: 'GBP', name: 'British Pound',    flag: '🇬🇧', symbol: '£'  },
+      { code: 'JPY', name: 'Japanese Yen',     flag: '🇯🇵', symbol: '¥'  },
+      { code: 'INR', name: 'Indian Rupee',     flag: '🇮🇳', symbol: '₹'  },
+      { code: 'AUD', name: 'Australian Dollar',flag: '🇦🇺', symbol: 'A$' },
+      { code: 'CAD', name: 'Canadian Dollar',  flag: '🇨🇦', symbol: 'C$' },
+      { code: 'CHF', name: 'Swiss Franc',      flag: '🇨🇭', symbol: 'Fr' },
+      { code: 'CNY', name: 'Chinese Yuan',     flag: '🇨🇳', symbol: '¥'  },
+      { code: 'SGD', name: 'Singapore Dollar', flag: '🇸🇬', symbol: 'S$' },
+      { code: 'AED', name: 'UAE Dirham',       flag: '🇦🇪', symbol: 'د.إ'},
+      { code: 'MXN', name: 'Mexican Peso',     flag: '🇲🇽', symbol: '$'  },
+      { code: 'BRL', name: 'Brazilian Real',   flag: '🇧🇷', symbol: 'R$' },
+      { code: 'KRW', name: 'South Korean Won', flag: '🇰🇷', symbol: '₩'  },
+      { code: 'ZAR', name: 'South African Rand',flag:'🇿🇦', symbol: 'R'  },
+      { code: 'SAR', name: 'Saudi Riyal',      flag: '🇸🇦', symbol: '﷼'  },
+    ];
+
+    // CO4 BTL-1: Remembering - Object data type (exchange rates)
+    // Rates relative to USD (base currency)
+    const RATES = {
+      USD: 1.0000,
+      EUR: 0.9200,
+      GBP: 0.7900,
+      JPY: 149.80,
+      INR: 83.420,
+      AUD: 1.5300,
+      CAD: 1.3600,
+      CHF: 0.8900,
+      CNY: 7.2400,
+      SGD: 1.3400,
+      AED: 3.6720,
+      MXN: 17.150,
+      BRL: 4.9700,
+      KRW: 1330.0,
+      ZAR: 18.620,
+      SAR: 3.7500,
+    };
+
+    // CO4 BTL-1: Remembering - let variable, Array data type
+    let conversionHistory = []; // Array to store history objects
+
+    // ==========================================================
+    // CO4 BTL-2: Understanding - DOM Selection
+    // ==========================================================
+
+    // CO4 BTL-1: Remembering - document.getElementById DOM method
+    const fromSelect     = document.getElementById('from-currency');
+    const toSelect       = document.getElementById('to-currency');
+    const amountInput    = document.getElementById('amount');
+    const convertBtn     = document.getElementById('convert-btn');
+    const swapBtn        = document.getElementById('swap-btn');
+    const clearBtn       = document.getElementById('clear-btn');
+    const resultPanel    = document.getElementById('result-panel');
+    const resultFromText = document.getElementById('result-from-text');
+    const resultValue    = document.getElementById('result-value');
+    const resultRateText = document.getElementById('result-rate-text');
+    const rateTag        = document.getElementById('rate-tag');
+    const ratesGrid      = document.getElementById('rates-grid');
+    const historyList    = document.getElementById('history-list');
+    const errorMsg       = document.getElementById('error-msg');
+    const fromPrefix     = document.getElementById('from-prefix');
+
+    // ==========================================================
+    // CO4 BTL-3: Applying - Functions: Populating DOM with data
+    // CO4 BTL-2: Understanding - Loops and DOM creation
+    // ==========================================================
+
+    /**
+     * CO4 BTL-3: Applying - Function using loops & DOM creation
+     * Populates <select> dropdowns with currency options
+     */
+    function populateSelects() {
+      // CO4 BTL-1: Remembering - for...of loop over array
+      for (const currency of CURRENCIES) {
+        // CO4 BTL-2: Understanding - Creating DOM elements with JS
+        const optionFrom = document.createElement('option'); // DOM createElement
+        const optionTo   = document.createElement('option');
+
+        // CO4 BTL-1: Remembering - Setting properties on DOM elements
+        optionFrom.value = currency.code;
+        optionFrom.textContent = `${currency.flag} ${currency.code} – ${currency.name}`;
+        optionTo.value = currency.code;
+        optionTo.textContent = `${currency.flag} ${currency.code} – ${currency.name}`;
+
+        // CO4 BTL-2: Understanding - appendChild to add to DOM
+        fromSelect.appendChild(optionFrom);
+        toSelect.appendChild(optionTo);
+      }
+
+      // CO4 BTL-3: Applying - Default selections
+      fromSelect.value = 'USD';
+      toSelect.value   = 'INR';
+    }
+
+    /**
+     * CO4 BTL-3: Applying - Function to build rates display grid
+     * Demonstrates: loops, template literals, innerHTML
+     */
+    function buildRatesGrid(baseCurrency) {
+      // CO4 BTL-1: Remembering - innerHTML DOM property
+      ratesGrid.innerHTML = '';
+
+      // CO4 BTL-1: Remembering - const inside function scope
+      const baseRate = RATES[baseCurrency];
+
+      CURRENCIES.forEach(function(currency) {     // CO4 BTL-2: Array.forEach
+        if (currency.code === baseCurrency) return; // CO4 BTL-1: conditional
+
+        // CO4 BTL-3: Applying - Convert rate relative to selected base
+        const relativeRate = (RATES[currency.code] / baseRate).toFixed(4);
+
+        // CO4 BTL-2: Understanding - createElement + DOM manipulation
+        const card = document.createElement('div');
+        card.className = 'rate-card';
+
+        // CO4 BTL-1: Remembering - Template literals (backtick strings)
+        card.innerHTML = `
+          <span class="rate-card-flag">${currency.flag}</span>
+          <div class="rate-card-currency">${currency.code}</div>
+          <div class="rate-card-value">${relativeRate}</div>
+        `;
+        ratesGrid.appendChild(card);
+      });
+    }
+
+    // ==========================================================
+    // CO4 BTL-3: Applying - Core Conversion Function
+    // ==========================================================
+
+    /**
+     * CO4 BTL-3: Applying - Main conversion function
+     * Demonstrates: parameters, return, arithmetic operators,
+     *               conditionals, Number(), toFixed()
+     */
+    function convertCurrency(amount, fromCode, toCode) {
+      // CO4 BTL-1: Remembering - Arithmetic & type conversion
+      const amountInUSD   = amount / RATES[fromCode]; // Normalize to USD
+      const result        = amountInUSD * RATES[toCode]; // Convert to target
+      return result; // CO4 BTL-1: return statement
+    }
+
+    /**
+     * CO4 BTL-2: Understanding - Getting exchange rate between two currencies
+     */
+    function getRate(fromCode, toCode) {
+      return (RATES[toCode] / RATES[fromCode]).toFixed(6);
+    }
+
+    /**
+     * CO4 BTL-2: Understanding - Getting currency symbol
+     */
+    function getSymbol(code) {
+      // CO4 BTL-3: Array.find method
+      const found = CURRENCIES.find(c => c.code === code);
+      return found ? found.symbol : code;
+    }
+
+    // ==========================================================
+    // CO4 BTL-3: Applying - DOM Manipulation: Show Result
+    // ==========================================================
+
+    /**
+     * CO4 BTL-3: Applying - Displays result using DOM manipulation
+     * Demonstrates: classList, textContent, style, CSS class toggling
+     */
+    function displayResult(amount, fromCode, toCode, result) {
+      const fromSymbol = getSymbol(fromCode);
+      const toSymbol   = getSymbol(toCode);
+      const rate       = getRate(fromCode, toCode);
+
+      // CO4 BTL-2: Understanding - Updating DOM text content
+      resultFromText.textContent = `${fromSymbol}${parseFloat(amount).toLocaleString()} ${fromCode}  =`;
+      resultValue.textContent    = `${toSymbol}${parseFloat(result).toLocaleString('en', {minimumFractionDigits: 2, maximumFractionDigits: 4})}`;
+      resultRateText.textContent = `${toCode}`;
+      rateTag.textContent        = `1 ${fromCode} = ${rate} ${toCode}`;
+
+      // CO4 BTL-3: Applying - classList.add to show panel (CSS class toggle)
+      resultPanel.classList.add('visible');
+
+      // CO4 BTL-2: Understanding - Hiding error with style
+      errorMsg.style.display = 'none';
+    }
+
+    // ==========================================================
+    // CO4 BTL-3: Applying - History Management with DOM
+    // ==========================================================
+
+    /**
+     * CO4 BTL-3: Applying - Adds a history entry to the DOM list
+     * Demonstrates: Date object, Array.unshift, DOM createElement,
+     *               prepend, array length check
+     */
+    function addToHistory(amount, fromCode, toCode, result) {
+      const fromSymbol = getSymbol(fromCode);
+      const toSymbol   = getSymbol(toCode);
+
+      // CO4 BTL-1: Remembering - new Date() object, toLocaleTimeString
+      const now = new Date();
+      const time = now.toLocaleTimeString('en', {hour: '2-digit', minute: '2-digit'});
+
+      // CO4 BTL-1: Remembering - Object literal
+      const entry = {
+        from: `${fromSymbol}${parseFloat(amount).toFixed(2)} ${fromCode}`,
+        to:   `${toSymbol}${parseFloat(result).toFixed(4)} ${toCode}`,
+        time: time
+      };
+
+      // CO4 BTL-1: Remembering - Array.unshift (add to front)
+      conversionHistory.unshift(entry);
+
+      // CO4 BTL-3: Applying - Limit history to 6 items
+      if (conversionHistory.length > 6) {
+        conversionHistory.pop(); // CO4 BTL-1: Array.pop
+      }
+
+      renderHistory(); // call render function
+    }
+
+    /**
+     * CO4 BTL-3: Applying - Renders history list to DOM
+     * Demonstrates: innerHTML, map, join, template literals
+     */
+    function renderHistory() {
+      if (conversionHistory.length === 0) {
+        // CO4 BTL-2: Understanding - Setting innerHTML
+        historyList.innerHTML = '<li style="color:var(--text-muted);font-size:12px;text-align:center;padding:16px;">No conversions yet</li>';
+        return;
+      }
+
+      // CO4 BTL-3: Applying - Array.map + join to build HTML string
+      historyList.innerHTML = conversionHistory.map(function(entry) {
+        return `
+          <li class="history-item">
+            <span class="history-conversion">${entry.from}</span>
+            <span class="history-result">${entry.to}</span>
+            <span class="history-time">${entry.time}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // ==========================================================
+    // CO4 BTL-3: Applying - Event Handling & DOM Interactivity
+    // CO4 BTL-2: Understanding - addEventListener concept
+    // CO4 BTL-1: Remembering - Events: click, change, submit
+    // ==========================================================
+
+    /**
+     * CO4 BTL-3: Applying - Main convert handler (triggered by events)
+     */
+    function handleConvert() {
+      // CO4 BTL-2: Understanding - Reading values from DOM form elements
+      const amount   = parseFloat(amountInput.value);
+      const fromCode = fromSelect.value;
+      const toCode   = toSelect.value;
+
+      // CO4 BTL-1: Remembering - Conditional: if/else
+      if (isNaN(amount) || amount <= 0) {
+        // CO4 BTL-3: Applying - DOM style manipulation
+        errorMsg.style.display = 'block';
+        resultPanel.classList.remove('visible');
+        return; // CO4 BTL-1: early return
+      }
+
+      // CO4 BTL-3: Applying - Button loading state (DOM manipulation)
+      convertBtn.innerHTML = '<span class="spinner"></span>Converting...';
+      convertBtn.disabled  = true;
+
+      // CO4 BTL-2: Understanding - setTimeout for async simulation
+      setTimeout(function() {
+        const result = convertCurrency(amount, fromCode, toCode);
+        displayResult(amount, fromCode, toCode, result);
+        addToHistory(amount, fromCode, toCode, result);
+        buildRatesGrid(fromCode);
+
+        // CO4 BTL-3: Applying - Restore button state
+        convertBtn.innerHTML = 'Convert Now';
+        convertBtn.disabled  = false;
+      }, 500);
+    }
+
+    // CO4 BTL-1: Remembering - addEventListener for 'click' event
+    convertBtn.addEventListener('click', handleConvert);
+
+    // CO4 BTL-2: Understanding - Enter key triggers form submit
+    document.getElementById('converter-form').addEventListener('submit', function(event) {
+      event.preventDefault(); // CO4 BTL-2: prevent default form submission
+      handleConvert();
+    });
+
+    /**
+     * CO4 BTL-3: Applying - Swap button: swaps select values via DOM
+     */
+    swapBtn.addEventListener('click', function() {
+      // CO4 BTL-1: Remembering - Temp variable for swap pattern
+      const temp     = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value   = temp;
+
+      // CO4 BTL-3: Update prefix symbol after swap
+      updatePrefix();
+
+      // CO4 BTL-3: Applying - Auto re-convert after swap
+      if (resultPanel.classList.contains('visible')) {
+        handleConvert();
+      }
+    });
+
+    /**
+     * CO4 BTL-2: Understanding - Change event on <select> element
+     * Updates the currency symbol prefix in the input
+     */
+    function updatePrefix() {
+      const selectedCode = fromSelect.value;
+      fromPrefix.textContent = getSymbol(selectedCode);
+    }
+
+    // CO4 BTL-1: Remembering - 'change' event type
+    fromSelect.addEventListener('change', function() {
+      updatePrefix();
+      buildRatesGrid(fromSelect.value);
+    });
+
+    // CO4 BTL-3: Applying - Clear history with DOM manipulation
+    clearBtn.addEventListener('click', function() {
+      conversionHistory = []; // CO4 BTL-1: Reset array
+      renderHistory();         // CO4 BTL-3: Re-render empty list
+    });
+
+    // CO4 BTL-2: Understanding - Real-time input event
+    amountInput.addEventListener('input', function() {
+      // CO4 BTL-3: Applying - Live hide error on input
+      errorMsg.style.display = 'none';
+    });
+
+    // ==========================================================
+    // CO4 BTL-3: Applying - Initialization: runs on page load
+    // CO4 BTL-2: Understanding - Function call order & execution
+    // ==========================================================
+
+    /**
+     * CO4 BTL-3: Applying - Init function bootstraps the app
+     */
+    function init() {
+      populateSelects();        // Build dropdowns
+      buildRatesGrid('USD');    // Build rates panel
+      renderHistory();          // Render empty history
+      updatePrefix();           // Set default prefix symbol
+      handleConvert();          // Run default conversion on load
+    }
+
+    // CO4 BTL-1: Remembering - Calling a function
+    init();
+
+  </script>
+
+</body>
+</html>
